@@ -1,0 +1,18 @@
+{
+  "name": "work-with-windows",
+  "version": "1.0.0",
+  "description": "Computer Use - Screenshot and control Windows applications",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "copy-html": "node -e \"const fs=require('fs');const p=require('path');fs.mkdirSync(p.join('dist','renderer'),{recursive:true});fs.copyFileSync(p.join('src','renderer','index.html'),p.join('dist','renderer','index.html'));\"",
+    "build": "tsc && npm run copy-html",
+    "start": "npm run build && electron .",
+    "dev": "tsc && npm run copy-html && electron ."
+  },
+  "keywords": ["electron", "computer-use", "automation", "screenshot"],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "typescript": "^5.7.0"
+  }
+}
